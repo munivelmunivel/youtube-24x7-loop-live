@@ -1,0 +1,15 @@
+services:
+  loop-live:
+    build: .
+    container_name: youtube-24x7-loop-live
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MEDIA_DIR: /data/media
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - loop_media:/data/media
+    init: true
+volumes:
+  loop_media:
